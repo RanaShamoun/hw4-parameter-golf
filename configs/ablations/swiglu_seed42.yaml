@@ -1,0 +1,8 @@
+# HW4 Phase 2: Technique 2 - SwiGLU Activation
+# Hypothesis: Better nonlinearity → improved feature learning vs relu^2
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: swiglu_seed42
+seed: 42
+model:
+  mlp: swiglu
+  mlp_mult: 2.67  # SwiGLU needs ~3/2 more hidden dim for same params

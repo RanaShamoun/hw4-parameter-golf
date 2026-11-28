@@ -1,0 +1,61 @@
+# HW4 Parameter Golf: Complete Ablation Sweep
+# Phase 1: Baseline (3 seeds)
+# Phase 2: Ablation studies (4 techniques x 3 seeds each)
+# Phase 3: Final stack
+# Phase 4: Leave-one-out
+
+name: hw4_parameter_golf
+base: ../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml
+
+# Phase 1: Baseline Reproduction (3 seeds)
+runs:
+  - name: baseline_seed42
+    config_file: configs/baseline/L5_golf_mini_seed42.yaml
+  - name: baseline_seed123
+    config_file: configs/baseline/L5_golf_mini_seed123.yaml
+  - name: baseline_seed999
+    config_file: configs/baseline/L5_golf_mini_seed999.yaml
+
+  # Phase 2: Ablation Studies (4 techniques x 3 seeds each)
+  
+  # Technique 1: RoPE Scaling
+  - name: rope_scaling_seed42
+    config_file: configs/ablations/rope_scaling_seed42.yaml
+  - name: rope_scaling_seed123
+    config_file: configs/ablations/rope_scaling_seed123.yaml
+  - name: rope_scaling_seed999
+    config_file: configs/ablations/rope_scaling_seed999.yaml
+  
+  # Technique 2: SwiGLU
+  - name: swiglu_seed42
+    config_file: configs/ablations/swiglu_seed42.yaml
+  - name: swiglu_seed123
+    config_file: configs/ablations/swiglu_seed123.yaml
+  - name: swiglu_seed999
+    config_file: configs/ablations/swiglu_seed999.yaml
+  
+  # Technique 3: Norm Bias (requires code changes)
+  - name: norm_bias_seed42
+    config_file: configs/ablations/norm_bias_seed42.yaml
+  - name: norm_bias_seed123
+    config_file: configs/ablations/norm_bias_seed123.yaml
+  - name: norm_bias_seed999
+    config_file: configs/ablations/norm_bias_seed999.yaml
+  
+  # Technique 4: MoE Mini (requires code changes)
+  - name: moe_mini_seed42
+    config_file: configs/ablations/moe_mini_seed42.yaml
+  - name: moe_mini_seed123
+    config_file: configs/ablations/moe_mini_seed123.yaml
+  - name: moe_mini_seed999
+    config_file: configs/ablations/moe_mini_seed999.yaml
+
+  # Phase 3: Final Stack (3 seeds)
+  - name: final_stack_seed42
+    config_file: configs/stack/final_stack.yaml
+  - name: final_stack_seed123
+    config_file: configs/stack/final_stack.yaml
+    overrides: {seed: 123}
+  - name: final_stack_seed999
+    config_file: configs/stack/final_stack.yaml
+    overrides: {seed: 999}

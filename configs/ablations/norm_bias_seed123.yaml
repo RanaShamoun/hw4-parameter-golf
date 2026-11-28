@@ -1,0 +1,5 @@
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: norm_bias_seed123
+seed: 123
+model:
+  norm_bias: true

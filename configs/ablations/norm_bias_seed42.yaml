@@ -1,0 +1,8 @@
+# HW4 Phase 2: Technique 3 - Learnable Norm Bias
+# Hypothesis: Extra affine degree of freedom for normalization
+# This requires adding norm_bias parameter to LayerNorm/RMSNorm in models/gpt.py
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: norm_bias_seed42
+seed: 42
+model:
+  norm_bias: true

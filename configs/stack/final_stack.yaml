@@ -1,0 +1,14 @@
+# HW4 Phase 3: Final Stack - Combining Best Techniques
+# Based on Phase 2 ablation results, combine the most effective techniques
+# (Will be updated after Phase 2 analysis)
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: final_stack
+seed: 42
+model:
+  # Placeholder - will update based on ablation results
+  # Expected: RoPE + SwiGLU + potentially NormBias
+  rope_base: 1000000
+  rope_scale: "linear"
+  mlp: swiglu
+  mlp_mult: 2.67
+  norm_bias: true
