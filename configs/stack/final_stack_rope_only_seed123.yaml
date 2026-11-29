@@ -1,0 +1,6 @@
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: final_stack_rope_only_seed123
+seed: 123
+model:
+  rope_scaling: "linear"
+  rope_scale: 32.0

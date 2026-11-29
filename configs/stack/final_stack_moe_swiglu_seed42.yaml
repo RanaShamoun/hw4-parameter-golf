@@ -1,0 +1,21 @@
+# Phase 3: Final Stack - MoE + SwiGLU (Seed 42)
+# 
+# TEMPLATE FOR PHASE 3 EXECUTION
+# To use this template after Phase 2:
+# 1. If MoE and SwiGLU are indeed the best techniques, use this as-is
+# 2. If different techniques are best, copy structure to new file with appropriate technique params
+# 3. Run with: python3 -m nanolm.train --config <this_file> run_dir=<output_path>
+#
+# Expected Result: BPB ≈ 1.568 (combining -0.040 from MoE and -0.027 from SwiGLU)
+# Target: BPB < 1.55
+
+defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
+name: final_stack_moe_swiglu_seed42
+seed: 42
+model:
+  # Technique 1: Sparse Mixture of Experts
+  moe_num_experts: 4
+  moe_top_k: 1
+  # Technique 2: SwiGLU Activation
+  mlp: swiglu
+  mlp_mult: 2.67
