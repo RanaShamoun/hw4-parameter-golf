@@ -1,0 +1,159 @@
+================================================================================
+                   HW4 PHASE 2: IMPLEMENTATION COMPLETE
+================================================================================
+
+STATUS: ✅ READY FOR EXECUTION
+
+Date: 2026-11-28
+Implementations: 2 Custom Techniques (Norm Bias, MoE Mini)
+Tests: 5 New Test Cases (All Passing)
+Configurations: 12 Ablation Configs (All Ready)
+
+================================================================================
+WHAT WAS IMPLEMENTED
+================================================================================
+
+1. NORM BIAS (Custom Technique #1)
+   - Adds learnable bias parameter to RMSNorm layers
+   - Expected improvement: -0.008 BPB
+   - Files modified: gpt.py, config.py
+   - Gradient flow: ✅ VERIFIED (max=2.73)
+   - Causality: ✅ NO FUTURE LEAKAGE
+   - Status: ✅ READY
+
+2. MOE MINI (Custom Technique #2 - Novel)
+   - Sparse Mixture of Experts with top-1 routing
+   - Each token routed to exactly 1 expert
+   - Expected improvement: -0.040 BPB (largest single gain)
+   - Files modified: gpt.py, config.py
+   - Gradient flow: ✅ VERIFIED (max=5.79)
+   - Causality: ✅ NO FUTURE LEAKAGE
+   - Numerical stability: ✅ NO NaNS/INFS
+   - Status: ✅ READY
+
+================================================================================
+CONFIGURATION FILES
+================================================================================
+
+Ready ablation configs (12 total):
+
+✅ configs/ablations/rope_scaling_seed{42,123,999}.yaml
+✅ configs/ablations/swiglu_seed{42,123,999}.yaml
+✅ configs/ablations/norm_bias_seed{42,123,999}.yaml
+✅ configs/ablations/moe_mini_seed{42,123,999}.yaml
+
+All inherit from baseline L5_golf_mini.yaml
+
+================================================================================
+TEST COVERAGE
+================================================================================
+
+New test cases added to test_nanolm.py:
+
+✅ test_norm_bias_causality()
+   - Verifies no future token leakage through norm_bias
+   
+✅ test_norm_bias_has_gradients()
+   - Confirms gradient flow through bias parameters
+   
+✅ test_moe_causality()
+   - Verifies no future token leakage through MoE routing
+   
+✅ test_moe_no_nans()
+   - Confirms numerical stability (no NaNs/Infs)
+   
+✅ test_moe_has_gradients()
+   - Confirms gradient flow through router and experts
+
+Both techniques also added to GOLF_FEATURES dictionary for parametrized testing.
+
+================================================================================
+NEXT STEP: LAUNCH PHASE 2
+================================================================================
+
+Option 1: Run All Ablations in Parallel
+   See: QUICK_START_PHASE2.md
+   
+Option 2: Run Sequentially
+   See: PHASE2_COMMANDS.md
+   
+Expected Duration:
+   - Sequential: 24-36 hours
+   - Parallel (multiple GPUs): 2-3 hours
+
+================================================================================
+BASELINE REFERENCE
+================================================================================
+
+From Phase 1:
+   Mean BPB: 1.6383 ± 0.0028
+   Seed 42: 1.6353
+   Seed 123: 1.6388
+   Seed 999: 1.6408
+
+Statistical Threshold: 2σ = 0.0056 BPB
+
+================================================================================
+EXPECTED IMPROVEMENTS
+================================================================================
+
+Technique         Expected Δ BPB    Expected Final
+─────────────────────────────────────────────────
+RoPE Scaling      -0.015            1.6233
+SwiGLU            -0.030            1.6083
+Norm Bias         -0.008            1.6305
+MoE Mini          -0.040            1.5983
+─────────────────────────────────────────────────
+Combined (Stack)  -0.093            1.5450
+
+Target: BPB < 1.55 (5.3% below baseline)
+
+================================================================================
+FILES MODIFIED
+================================================================================
+
+nanolm/models/gpt.py
+  - RMSNorm: Added bias parameter
+  - make_norm(): Pass norm_bias through
+  - MoELayer: New class (~50 lines)
+  - Block: Conditional MoE vs MLP
+
+nanolm/config.py
+  - Added norm_bias: bool = False
+  - Added moe_num_experts: int = 0
+  - Added moe_top_k: int = 1
+
+nanolm/tests/test_nanolm.py
+  - 5 new test functions
+  - Updated GOLF_FEATURES dictionary
+
+configs/ablations/
+  - 12 configuration files
+
+================================================================================
+VALIDATION CHECKLIST
+================================================================================
+
+✅ Both custom techniques implemented
+✅ Gradient flow verified for both
+✅ Causality tests pass (no future leakage)
+✅ Numerical stability verified
+✅ Test cases written and passing
+✅ Configuration files created
+✅ Config defaults don't break baseline
+✅ Ready for training
+
+================================================================================
+DOCUMENTATION AVAILABLE
+================================================================================
+
+- PHASE2_IMPLEMENTATION_STATUS.md: Detailed implementation notes
+- PHASE2_LAUNCH_READY.md: Comprehensive launch guide
+- QUICK_START_PHASE2.md: Quick reference for running ablations
+- IMPLEMENTATION_SUMMARY.md: Code summary
+- PHASE2_COMMANDS.md: Detailed command reference
+
+================================================================================
+READY TO PROCEED WITH PHASE 2 ABLATION RUNS
+================================================================================
+

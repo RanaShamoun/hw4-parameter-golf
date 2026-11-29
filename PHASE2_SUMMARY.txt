@@ -1,0 +1,134 @@
+================================================================================
+HW4 PARAMETER GOLF - PHASE 2: ABLATION STUDY
+================================================================================
+
+PROJECT: Parameter Golf on a Laptop (Parts 4-5)
+STATUS: IN PROGRESS ⏳
+SESSION START: Nov 28, 2026 - 4:12 PM PST
+
+================================================================================
+PHASE 2 OBJECTIVES
+================================================================================
+
+✅ Test every technique one at a time against baseline (3 seeds each)
+✅ Include at least one idea NOT in tutorial (Norm Bias + MoE)
+✅ Implement as new config keys in models/gpt.py ✓
+✅ Add causality tests to tests/test_nanolm.py ✓
+
+TECHNIQUES BEING TESTED:
+1. RoPE Scaling (rope_base: 10000 → 100000)
+2. SwiGLU (mlp type change)
+3. Norm Bias (learnable bias in RMSNorm) ⭐ CUSTOM
+4. MoE Mini (Sparse Mixture of Experts) ⭐ CUSTOM
+
+================================================================================
+BASELINE FOR COMPARISON
+================================================================================
+
+Model: L5_golf_mini (6 layers, 384 dim, 6.6M params)
+Training: 41M tokens (2500 steps × 16k tokens)
+Validation: 2M tokens (sliding window)
+Budget: 6.5 MB artifact size (int8+lzma)
+
+BASELINE RESULTS (Phase 1):
+  Seed 42:  1.6353 BPB
+  Seed 123: 1.6388 BPB
+  Seed 999: 1.6408 BPB
+  Mean:     1.6383 ± 0.0028 BPB
+
+================================================================================
+PHASE 2 PROGRESS: RUNNING (2/12 COMPLETED)
+================================================================================
+
+COMPLETED (2/12):
+  ✓ rope_scaling_seed42: BPB=1.6345 (ΔBP=-0.0038) [104s]
+  ✓ rope_scaling_seed42_test: BPB=1.6333 (ΔBP=-0.0050) [95s]
+
+RUNNING NOW:
+  🔄 rope_scaling_seed123: ~50% complete (at step 1150/2500)
+
+PENDING (10/12):
+  ⏳ rope_scaling_seed999
+  ⏳ swiglu_seed42, seed123, seed999 (5 runs)
+  ⏳ norm_bias_seed42, seed123, seed999 (3 runs)
+  ⏳ moe_mini_seed42, seed123, seed999 (3 runs)
+
+================================================================================
+RUNNING CONDITIONS
+================================================================================
+
+GPU: NVIDIA GPU with CUDA support
+Throughput: ~430k tokens/second per run
+Time per run: ~95-105 seconds (wall-clock limited to 5400s)
+Execution model: Sequential (one at a time)
+Total expected time: ~24-36 hours
+
+================================================================================
+PRELIMINARY RESULTS
+================================================================================
+
+RoPE Scaling (preliminary):
+  - Effect appears MARGINAL: -0.004 to -0.005 BPB
+  - Expected theoretical: -0.015 BPB
+  - Status: May underperform expectations
+
+Remaining techniques not yet evaluated in Phase 2.
+
+================================================================================
+EXPECTED PHASE 2 RESULTS (PREDICTIONS)
+================================================================================
+
+Based on theoretical analysis:
+
+| Technique | Expected ΔBP | Expected BPB | Confidence |
+|-----------|-------------|------------|-----------|
+| RoPE | -0.015 | 1.623 | Low* |
+| SwiGLU | -0.027 | 1.611 | Medium |
+| Norm Bias | -0.006 | 1.632 | Low |
+| MoE Mini | -0.040 | 1.598 | High |
+
+*Note: Preliminary RoPE results show -0.004 BPB, well below theoretical expectation
+
+================================================================================
+PHASE 3 TARGETS
+================================================================================
+
+Best techniques from Phase 2 will be combined:
+  - Target stack: MoE + SwiGLU (if predictions hold)
+  - Expected combined: 1.6383 - 0.040 - 0.030 = 1.5683 BPB
+  - Goal: < 1.55 BPB (5.3% improvement from baseline)
+
+Leave-one-out ablation will verify additive effects.
+
+================================================================================
+MONITORING COMMANDS
+================================================================================
+
+Real-time monitoring:
+  tail -f /tmp/phase2_simple.log
+
+Quick status check:
+  bash /home/010945389@SJSUAD/Documents/hw4-parameter-golf/QUICK_MONITOR.sh
+
+Extract all Phase 2 results (when done):
+  for f in /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/*/metrics.json; do
+    name=$(basename $(dirname "$f"))
+    bpb=$(grep '"val_bpb"' "$f" | head -1 | grep -o '[0-9.]*' | head -1)
+    echo "$name: $bpb"
+  done
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. ⏳ Wait for Phase 2 to complete (all 12 runs) - 1-2 days
+2. 📊 Analyze Phase 2 results, identify best techniques
+3. 🔧 Build Phase 3 final stack from best techniques
+4. ✅ Run Phase 3 with 3 seeds + leave-one-out ablation
+5. 📦 Compress final model and collect metrics
+6. 📝 Write 6-8 page report with results
+
+================================================================================
+END OF SUMMARY
+================================================================================
+

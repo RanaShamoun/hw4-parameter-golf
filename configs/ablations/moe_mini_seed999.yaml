@@ -1,9 +1,10 @@
+# HW4 Phase 2: Technique 4 - Sparse MoE Layer ⭐ (CUSTOM, not in tutorial)
+# Hypothesis: Sparse computation + capacity increase → better efficiency
+# Requires new MoELayer class in models/gpt.py with top-1 routing
+# and causality test in tests/test_nanolm.py
 defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
 name: moe_mini_seed999
 seed: 999
 model:
-  moe_layers: [3]
-  moe_num_experts: 2
+  moe_num_experts: 4
   moe_top_k: 1
-  moe_capacity_factor: 1.0
-  moe_routing: "sparse_top1"

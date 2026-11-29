@@ -6,8 +6,5 @@ defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_
 name: moe_mini_seed42
 seed: 42
 model:
-  moe_layers: [3]      # Apply MoE at layer 3 only
-  moe_num_experts: 2
+  moe_num_experts: 4
   moe_top_k: 1
-  moe_capacity_factor: 1.0
-  moe_routing: "sparse_top1"

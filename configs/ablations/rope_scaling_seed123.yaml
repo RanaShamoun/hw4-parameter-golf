@@ -2,5 +2,4 @@ defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_
 name: rope_scaling_seed123
 seed: 123
 model:
-  rope_base: 1000000
-  rope_scale: "linear"
+  rope_base: 100000  # Increased from default 10000 for better extrapolation

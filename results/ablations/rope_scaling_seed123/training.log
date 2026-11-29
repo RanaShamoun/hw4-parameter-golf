@@ -1,0 +1,45 @@
+[run] /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed123
+[run] device: cuda (precision=bfloat16, compile=yes) | world_size=1
+[data] fineweb10B_sp1024 | tokenizer=sp:data/golf/tokenizers/fineweb_1024_bpe.model vocab=1024 | train 100,000,000 tok | val 62,021,846 tok
+[model] gpt: 6,601,764 params (6,208,548 non-embedding)
+[train] 2500 steps x 16,384 tokens/step (0.41 passes over train) | optimizer=muon schedule=wsd | time budget 5400s
+step     50 | loss 5.4755 | lr 4.00e-02 | 376.5k tok/s | 2s
+step    100 | loss 4.0826 | lr 4.00e-02 | 432.6k tok/s | 4s
+step    150 | loss 3.9024 | lr 4.00e-02 | 433.0k tok/s | 6s
+step    200 | loss 3.8097 | lr 4.00e-02 | 433.0k tok/s | 8s
+step    250 | loss 3.7148 | lr 4.00e-02 | 431.5k tok/s | 10s
+step    300 | loss 3.6009 | lr 4.00e-02 | 432.3k tok/s | 12s
+step    350 | loss 3.5736 | lr 4.00e-02 | 431.2k tok/s | 14s
+step    400 | loss 3.5951 | lr 4.00e-02 | 432.4k tok/s | 15s
+step    450 | loss 3.5397 | lr 4.00e-02 | 431.0k tok/s | 17s
+step    500 | loss 3.4543 | lr 4.00e-02 | 432.1k tok/s | 19s
+  eval step    500 | val_loss 3.4222 | val_bpb 2.0266 | acc 27.5% | 19s
+step    550 | loss 3.3659 | lr 4.00e-02 | 433.1k tok/s | 21s
+step    600 | loss 3.3488 | lr 4.00e-02 | 427.9k tok/s | 23s
+step    650 | loss 3.2617 | lr 4.00e-02 | 433.1k tok/s | 25s
+step    700 | loss 3.2820 | lr 4.00e-02 | 431.0k tok/s | 27s
+step    750 | loss 3.2843 | lr 4.00e-02 | 432.7k tok/s | 29s
+step    800 | loss 3.2209 | lr 4.00e-02 | 432.2k tok/s | 31s
+step    850 | loss 3.1695 | lr 4.00e-02 | 432.5k tok/s | 33s
+step    900 | loss 3.1458 | lr 4.00e-02 | 433.0k tok/s | 34s
+step    950 | loss 3.1024 | lr 4.00e-02 | 431.6k tok/s | 36s
+step   1000 | loss 3.0706 | lr 4.00e-02 | 430.1k tok/s | 38s
+  eval step   1000 | val_loss 3.0761 | val_bpb 1.8216 | acc 34.0% | 38s
+step   1050 | loss 3.0435 | lr 4.00e-02 | 428.5k tok/s | 40s
+step   1100 | loss 3.0599 | lr 4.00e-02 | 432.0k tok/s | 42s
+step   1150 | loss 2.9925 | lr 4.00e-02 | 428.6k tok/s | 44s
+step   1200 | loss 2.9761 | lr 4.00e-02 | 429.2k tok/s | 46s
+step   1250 | loss 2.9708 | lr 4.00e-02 | 430.2k tok/s | 48s
+step   1300 | loss 2.9651 | lr 4.00e-02 | 430.0k tok/s | 50s
+step   1350 | loss 2.9946 | lr 4.00e-02 | 431.3k tok/s | 52s
+step   1400 | loss 3.0085 | lr 4.00e-02 | 431.9k tok/s | 53s
+step   1450 | loss 2.9859 | lr 4.00e-02 | 427.9k tok/s | 55s
+step   1500 | loss 3.0434 | lr 4.00e-02 | 431.4k tok/s | 57s
+  eval step   1500 | val_loss 2.9433 | val_bpb 1.7430 | acc 36.1% | 57s
+step   1550 | loss 2.9628 | lr 4.00e-02 | 430.9k tok/s | 59s
+step   1600 | loss 2.9706 | lr 4.00e-02 | 430.2k tok/s | 61s
+step   1650 | loss 2.9955 | lr 4.00e-02 | 428.8k tok/s | 63s
+step   1700 | loss 2.9275 | lr 4.00e-02 | 429.1k tok/s | 65s
+step   1750 | loss 2.9415 | lr 4.00e-02 | 430.1k tok/s | 67s
+step   1800 | loss 2.8918 | lr 4.00e-02 | 429.4k tok/s | 69s
+step   1850 | loss 2.8695 | lr 4.00e-02 | 431.2k tok/s | 71s

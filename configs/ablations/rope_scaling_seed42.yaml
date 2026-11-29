@@ -1,8 +1,8 @@
-# HW4 Phase 2: Technique 1 - RoPE Scaling (3 seeds each)
-# Hypothesis: Better position interpolation for longer context understanding
+# HW4 Phase 2: Technique 1 - RoPE Base Scaling (3 seeds each)
+# Hypothesis: Larger rope_base → better position interpolation for longer context
+# (Increased from default 10000 to 100000 for better extrapolation)
 defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_golf_mini.yaml]
 name: rope_scaling_seed42
 seed: 42
 model:
-  rope_base: 1000000  # Increased from default for better extrapolation
-  rope_scale: "linear"
+  rope_base: 100000  # Increased from default 10000 for better extrapolation

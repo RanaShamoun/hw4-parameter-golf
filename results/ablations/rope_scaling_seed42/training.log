@@ -1,0 +1,63 @@
+[run] /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed42
+[run] device: cuda (precision=bfloat16, compile=yes) | world_size=1
+[data] fineweb10B_sp1024 | tokenizer=sp:data/golf/tokenizers/fineweb_1024_bpe.model vocab=1024 | train 100,000,000 tok | val 62,021,846 tok
+[model] gpt: 6,601,764 params (6,208,548 non-embedding)
+[train] 2500 steps x 16,384 tokens/step (0.41 passes over train) | optimizer=muon schedule=wsd | time budget 5400s
+step     50 | loss 5.4694 | lr 4.00e-02 | 374.6k tok/s | 2s
+step    100 | loss 4.0747 | lr 4.00e-02 | 429.8k tok/s | 4s
+step    150 | loss 3.9037 | lr 4.00e-02 | 432.4k tok/s | 6s
+step    200 | loss 3.8054 | lr 4.00e-02 | 432.8k tok/s | 8s
+step    250 | loss 3.7111 | lr 4.00e-02 | 433.2k tok/s | 10s
+step    300 | loss 3.6000 | lr 4.00e-02 | 429.2k tok/s | 12s
+step    350 | loss 3.5676 | lr 4.00e-02 | 433.0k tok/s | 14s
+step    400 | loss 3.5792 | lr 4.00e-02 | 432.9k tok/s | 15s
+step    450 | loss 3.4989 | lr 4.00e-02 | 431.2k tok/s | 17s
+step    500 | loss 3.3769 | lr 4.00e-02 | 428.5k tok/s | 19s
+  eval step    500 | val_loss 3.3321 | val_bpb 1.9732 | acc 29.9% | 19s
+step    550 | loss 3.2710 | lr 4.00e-02 | 429.5k tok/s | 21s
+step    600 | loss 3.2587 | lr 4.00e-02 | 432.3k tok/s | 23s
+step    650 | loss 3.2013 | lr 4.00e-02 | 431.3k tok/s | 25s
+step    700 | loss 3.2317 | lr 4.00e-02 | 429.7k tok/s | 27s
+step    750 | loss 3.2497 | lr 4.00e-02 | 432.5k tok/s | 29s
+step    800 | loss 3.1943 | lr 4.00e-02 | 432.8k tok/s | 31s
+step    850 | loss 3.1475 | lr 4.00e-02 | 432.1k tok/s | 33s
+step    900 | loss 3.1279 | lr 4.00e-02 | 430.7k tok/s | 34s
+step    950 | loss 3.0867 | lr 4.00e-02 | 432.1k tok/s | 36s
+step   1000 | loss 3.0544 | lr 4.00e-02 | 431.7k tok/s | 38s
+  eval step   1000 | val_loss 3.0534 | val_bpb 1.8081 | acc 34.4% | 38s
+step   1050 | loss 3.0281 | lr 4.00e-02 | 429.0k tok/s | 40s
+step   1100 | loss 3.0474 | lr 4.00e-02 | 430.9k tok/s | 42s
+step   1150 | loss 2.9834 | lr 4.00e-02 | 429.6k tok/s | 44s
+step   1200 | loss 2.9648 | lr 4.00e-02 | 430.8k tok/s | 46s
+step   1250 | loss 2.9603 | lr 4.00e-02 | 430.7k tok/s | 48s
+step   1300 | loss 2.9571 | lr 4.00e-02 | 430.7k tok/s | 50s
+step   1350 | loss 2.9823 | lr 4.00e-02 | 431.3k tok/s | 52s
+step   1400 | loss 3.0008 | lr 4.00e-02 | 430.0k tok/s | 53s
+step   1450 | loss 2.9768 | lr 4.00e-02 | 428.5k tok/s | 55s
+step   1500 | loss 3.0364 | lr 4.00e-02 | 431.5k tok/s | 57s
+  eval step   1500 | val_loss 2.9348 | val_bpb 1.7379 | acc 36.4% | 57s
+step   1550 | loss 2.9517 | lr 4.00e-02 | 429.9k tok/s | 59s
+step   1600 | loss 2.9602 | lr 4.00e-02 | 430.8k tok/s | 61s
+step   1650 | loss 2.9862 | lr 4.00e-02 | 430.0k tok/s | 63s
+step   1700 | loss 2.9183 | lr 4.00e-02 | 430.2k tok/s | 65s
+step   1750 | loss 2.9323 | lr 4.00e-02 | 430.8k tok/s | 67s
+step   1800 | loss 2.8859 | lr 4.00e-02 | 429.5k tok/s | 69s
+step   1850 | loss 2.8624 | lr 4.00e-02 | 430.2k tok/s | 71s
+step   1900 | loss 2.8458 | lr 3.85e-02 | 431.1k tok/s | 73s
+step   1950 | loss 2.9110 | lr 3.53e-02 | 431.3k tok/s | 74s
+step   2000 | loss 2.8604 | lr 3.21e-02 | 431.8k tok/s | 76s
+  eval step   2000 | val_loss 2.8486 | val_bpb 1.6869 | acc 37.8% | 76s
+step   2050 | loss 2.8299 | lr 2.89e-02 | 430.8k tok/s | 78s
+step   2100 | loss 2.8081 | lr 2.57e-02 | 430.8k tok/s | 80s
+step   2150 | loss 2.7923 | lr 2.25e-02 | 431.4k tok/s | 82s
+step   2200 | loss 2.8331 | lr 1.93e-02 | 430.9k tok/s | 84s
+step   2250 | loss 2.8029 | lr 1.61e-02 | 423.4k tok/s | 86s
+step   2300 | loss 2.8642 | lr 1.29e-02 | 431.5k tok/s | 88s
+step   2350 | loss 2.7803 | lr 9.66e-03 | 431.0k tok/s | 90s
+step   2400 | loss 2.8035 | lr 6.46e-03 | 428.9k tok/s | 92s
+step   2450 | loss 2.7677 | lr 3.26e-03 | 428.8k tok/s | 93s
+step   2500 | loss 2.7683 | lr 6.40e-05 | 431.7k tok/s | 95s
+  eval step   2500 | val_loss 2.7091 | val_bpb 1.6043 | acc 40.1% | 95s
+[final] val_loss 2.7248 | val_bpb 1.6345 | ppl 15.25 | acc 40.21% | 2,097,152 tokens, 2.41 bytes/token
+[export] int8+lzma: 6.089 MB model + 24 KB code | round-trip val_bpb 1.6346 (gap +0.0001)
+[done] metrics -> /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed42/metrics.json
