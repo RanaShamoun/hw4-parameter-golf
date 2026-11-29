@@ -2,5 +2,5 @@ defaults: [../../../hw3-llm/DeepDataMiningLearning/llm/nanolm/configs/laptop/L5_
 name: final_stack_rope_only_seed999
 seed: 999
 model:
-  rope_scaling: "linear"
-  rope_scale: 32.0
+  rope_base: 100000
+

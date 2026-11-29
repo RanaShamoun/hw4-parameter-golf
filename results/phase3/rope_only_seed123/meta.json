@@ -1,0 +1,18 @@
+{
+ "name": "final_stack_rope_only_seed123",
+ "seed": 123,
+ "date": "2026-11-28T16:51:30",
+ "git": {
+  "commit": "2584a7e9e981a420a2861113beaa6f1414ca6b54",
+  "branch": "main",
+  "dirty": true
+ },
+ "host": "coe-cmpe-288-02",
+ "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+ "python": "3.10.12",
+ "torch": "2.11.0+cu128",
+ "device": "cuda (precision=bfloat16, compile=yes)",
+ "world_size": 1,
+ "command": "/home/010945389@SJSUAD/Documents/hw3-llm/DeepDataMiningLearning/llm/nanolm/train.py -c /home/010945389@SJSUAD/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed123.yaml run_dir=/home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/phase3/rope_only_seed123",
+ "tags": []
+}

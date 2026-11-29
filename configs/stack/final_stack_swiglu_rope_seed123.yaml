@@ -4,5 +4,5 @@ seed: 123
 model:
   mlp: swiglu
   mlp_mult: 2.67
-  rope_scaling: "linear"
-  rope_scale: 32.0
+  rope_base: 100000
+

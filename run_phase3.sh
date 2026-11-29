@@ -5,7 +5,8 @@
 
 set -e
 
-cd ~/Documents/hw4-parameter-golf
+# Navigate to nanolm directory where the module is installed
+cd ~/Documents/hw3-llm/DeepDataMiningLearning/llm
 
 echo "=================================================="
 echo "PHASE 3: Final Stack & Leave-One-Out Ablations"
@@ -13,40 +14,40 @@ echo "=================================================="
 echo ""
 
 # Create phase3 results directory if it doesn't exist
-mkdir -p results/phase3
+mkdir -p ~/Documents/hw4-parameter-golf/results/phase3
 
 echo "🚀 Starting 9 training runs..."
 echo ""
 
 # Full Stack Training (3 seeds)
 echo "📍 Run 1/9: Full Stack - Seed 42"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed42
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed42
 
 echo "📍 Run 2/9: Full Stack - Seed 123"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed123
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed123
 
 echo "📍 Run 3/9: Full Stack - Seed 999"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed999
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_rope_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/final_stack_seed999
 
 # SwiGLU Only (3 seeds)
 echo "📍 Run 4/9: SwiGLU Only - Seed 42"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed42
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed42
 
 echo "📍 Run 5/9: SwiGLU Only - Seed 123"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed123
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed123
 
 echo "📍 Run 6/9: SwiGLU Only - Seed 999"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed999
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_swiglu_only_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/swiglu_only_seed999
 
 # Rope Only (3 seeds)
 echo "📍 Run 7/9: Rope Only - Seed 42"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed42
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed42.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed42
 
 echo "📍 Run 8/9: Rope Only - Seed 123"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed123
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed123.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed123
 
 echo "📍 Run 9/9: Rope Only - Seed 999"
-python3 -m nanolm.train --config ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed999
+python3 -m nanolm.train -c ~/Documents/hw4-parameter-golf/configs/stack/final_stack_rope_only_seed999.yaml run_dir=~/Documents/hw4-parameter-golf/results/phase3/rope_only_seed999
 
 echo ""
 echo "✅ All Phase 3 runs completed!"
