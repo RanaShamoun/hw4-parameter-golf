@@ -43,3 +43,21 @@ step   1700 | loss 2.9275 | lr 4.00e-02 | 429.1k tok/s | 65s
 step   1750 | loss 2.9415 | lr 4.00e-02 | 430.1k tok/s | 67s
 step   1800 | loss 2.8918 | lr 4.00e-02 | 429.4k tok/s | 69s
 step   1850 | loss 2.8695 | lr 4.00e-02 | 431.2k tok/s | 71s
+step   1900 | loss 2.8520 | lr 3.85e-02 | 429.9k tok/s | 73s
+step   1950 | loss 2.9185 | lr 3.53e-02 | 429.7k tok/s | 74s
+step   2000 | loss 2.8676 | lr 3.21e-02 | 430.1k tok/s | 76s
+  eval step   2000 | val_loss 2.8565 | val_bpb 1.6915 | acc 37.7% | 76s
+step   2050 | loss 2.8368 | lr 2.89e-02 | 429.8k tok/s | 78s
+step   2100 | loss 2.8150 | lr 2.57e-02 | 429.7k tok/s | 80s
+step   2150 | loss 2.7991 | lr 2.25e-02 | 429.3k tok/s | 82s
+step   2200 | loss 2.8385 | lr 1.93e-02 | 429.9k tok/s | 84s
+step   2250 | loss 2.8080 | lr 1.61e-02 | 429.9k tok/s | 86s
+step   2300 | loss 2.8715 | lr 1.29e-02 | 431.7k tok/s | 88s
+step   2350 | loss 2.7873 | lr 9.66e-03 | 428.8k tok/s | 90s
+step   2400 | loss 2.8096 | lr 6.46e-03 | 431.4k tok/s | 92s
+step   2450 | loss 2.7721 | lr 3.26e-03 | 431.8k tok/s | 93s
+step   2500 | loss 2.7727 | lr 6.40e-05 | 431.5k tok/s | 95s
+  eval step   2500 | val_loss 2.7174 | val_bpb 1.6092 | acc 40.1% | 95s
+[final] val_loss 2.7307 | val_bpb 1.6381 | ppl 15.34 | acc 40.14% | 2,097,152 tokens, 2.41 bytes/token
+[export] int8+lzma: 6.089 MB model + 24 KB code | round-trip val_bpb 1.6381 (gap +0.0001)
+[done] metrics -> /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed123/metrics.json

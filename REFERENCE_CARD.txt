@@ -1,0 +1,147 @@
+================================================================================
+HW4 PARAMETER GOLF - QUICK REFERENCE CARD
+================================================================================
+
+PROJECT GOAL: Achieve BPB < 1.55 (5.3% improvement from 1.6383 baseline)
+STATUS: Phase 2 Ablation Study IN PROGRESS (3/12 complete, 25%)
+
+================================================================================
+PHASE 2 RESULTS SO FAR (3/12)
+================================================================================
+
+RoPE Scaling (rope_base: 10K → 100K):
+  ✓ seed42:  1.6345 BPB  (Δ = -0.0038)
+  ✓ seed123: 1.6381 BPB  (Δ = +0.0002) ⚠️
+  ✓ seed999: Running...
+  Average so far: 1.6363 (Δ = -0.0020)
+  Conclusion: RoPE scaling has MINIMAL effect, may underperform predictions
+
+Remaining (9/12):
+  ⏳ rope_scaling_seed999: Currently running
+  ⏳ swiglu_seed42, seed123, seed999 (5 runs)
+  ⏳ norm_bias_seed42, seed123, seed999 (3 runs)
+  ⏳ moe_mini_seed42, seed123, seed999 (3 runs)
+
+================================================================================
+KEY METRICS
+================================================================================
+
+Baseline: 1.6383 BPB (reference)
+Target: < 1.55 BPB (need 0.088 improvement)
+Most Promising: MoE Mini (expected -0.040)
+
+================================================================================
+QUICKSTART COMMANDS
+================================================================================
+
+Check Phase 2 progress NOW:
+  $ bash /home/010945389@SJSUAD/Documents/hw4-parameter-golf/QUICK_MONITOR.sh
+
+Watch real-time log:
+  $ tail -f /tmp/phase2_simple.log
+
+Extract all results (when done):
+  $ for f in /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/*/metrics.json; do
+      name=$(basename $(dirname "$f"))
+      bpb=$(grep '"val_bpb"' "$f" | head -1 | grep -o '[0-9.]*' | head -1)
+      echo "$name: $bpb"
+    done
+
+Stop Phase 2 runner (if needed):
+  $ pkill -f run_phase2_simple.sh
+
+================================================================================
+TIMELINE
+================================================================================
+
+Phase 2 Total: ~24-36 hours
+  - Elapsed: ~2 hours
+  - Remaining: ~22-34 hours
+  - Est. completion: Nov 29-30, 2026
+
+Per run: ~95-105 seconds (wall-clock limited to 5400s)
+GPU throughput: 430k tokens/sec
+
+================================================================================
+NEXT STEPS WHEN PHASE 2 DONE
+================================================================================
+
+1. Extract all results (command above)
+2. Analyze which 2-3 techniques work best
+3. Create Phase 3 config combining best techniques
+4. Run Phase 3 (3 seeds + leave-one-out ablation)
+5. Compress final model
+6. Write 6-8 page report
+
+Expected Phase 3 duration: 1-2 days
+Expected Phase 4 duration: 4-6 hours
+
+================================================================================
+KEY DOCUMENTATION FILES
+================================================================================
+
+CURRENT_STATUS.md      - Comprehensive status overview
+PHASE2_SUMMARY.txt     - Detailed ablation study tracking
+PHASE3_PLAN.md         - Next phase planning
+EXECUTION_SUMMARY.md   - This session's work summary
+REFERENCE_CARD.txt     - This file
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If Phase 2 runner dies:
+  - Check log: tail -100 /tmp/phase2_simple.log
+  - Restart: bash /tmp/run_phase2_simple.sh &
+  - Or manually: cd /home/010945389@SJSUAD/Documents/hw3-llm/DeepDataMiningLearning/llm
+              python3 -m nanolm.train --config <config_path> run_dir=<result_path>
+
+If you see NaNs in MoE runs:
+  - Expected: Sparse routing can be unstable
+  - Solutions: Reduce learning rate, increase gradient clipping
+  - Check test: python3 -m pytest nanolm/tests/test_nanolm.py::test_moe_no_nans
+
+If GPU runs out of memory:
+  - Reduce batch_size in config (currently 16)
+  - Or reduce model dim (currently 384)
+
+================================================================================
+GIT COMMIT HISTORY
+================================================================================
+
+Latest commits (most recent first):
+  1. Phase 2 ablation study in progress (2/12 complete) [Nov 28]
+  2. Initial HW4 setup (baseline, configs, docs)
+  
+To view: git log --oneline | head -10
+
+================================================================================
+SUCCESS METRICS
+================================================================================
+
+✅ Completed:
+  - Baseline: 1.6383 ± 0.0028 BPB
+  - 2 custom techniques implemented + tested
+  - 5 causality/stability tests added
+  - 12 ablation configs created
+  - Phase 2 running (3/12 done)
+
+⏳ In Progress:
+  - Remaining 9 Phase 2 ablations
+  
+📋 Pending:
+  - Phase 3: Final stack (target < 1.55 BPB)
+  - Phase 4: Compression & report
+
+================================================================================
+ESTIMATED PROJECT COMPLETION
+================================================================================
+
+Phase 1 (Baseline):      ✅ COMPLETE (Nov 28)
+Phase 2 (Ablations):     ⏳ 25% (Nov 28-29)
+Phase 3 (Final Stack):   📋 Pending (Nov 29-30)
+Phase 4 (Report):        📋 Pending (Nov 30 - Dec 1)
+
+TOTAL ETA: Dec 1, 2026
+
+================================================================================

@@ -1,0 +1,35 @@
+[run] /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed999
+[run] device: cuda (precision=bfloat16, compile=yes) | world_size=1
+[data] fineweb10B_sp1024 | tokenizer=sp:data/golf/tokenizers/fineweb_1024_bpe.model vocab=1024 | train 100,000,000 tok | val 62,021,846 tok
+[model] gpt: 6,601,764 params (6,208,548 non-embedding)
+[train] 2500 steps x 16,384 tokens/step (0.41 passes over train) | optimizer=muon schedule=wsd | time budget 5400s
+step     50 | loss 5.4957 | lr 4.00e-02 | 372.4k tok/s | 2s
+step    100 | loss 4.1052 | lr 4.00e-02 | 430.6k tok/s | 4s
+step    150 | loss 3.9153 | lr 4.00e-02 | 431.6k tok/s | 6s
+step    200 | loss 3.8133 | lr 4.00e-02 | 429.7k tok/s | 8s
+step    250 | loss 3.7148 | lr 4.00e-02 | 428.2k tok/s | 10s
+step    300 | loss 3.5998 | lr 4.00e-02 | 428.9k tok/s | 12s
+step    350 | loss 3.5735 | lr 4.00e-02 | 430.3k tok/s | 14s
+step    400 | loss 3.5957 | lr 4.00e-02 | 431.2k tok/s | 16s
+step    450 | loss 3.5288 | lr 4.00e-02 | 430.0k tok/s | 17s
+step    500 | loss 3.4393 | lr 4.00e-02 | 429.2k tok/s | 19s
+  eval step    500 | val_loss 3.4026 | val_bpb 2.0149 | acc 28.0% | 19s
+step    550 | loss 3.3405 | lr 4.00e-02 | 431.1k tok/s | 21s
+step    600 | loss 3.3173 | lr 4.00e-02 | 428.9k tok/s | 23s
+step    650 | loss 3.2427 | lr 4.00e-02 | 430.9k tok/s | 25s
+step    700 | loss 3.2616 | lr 4.00e-02 | 429.3k tok/s | 27s
+step    750 | loss 3.2701 | lr 4.00e-02 | 427.7k tok/s | 29s
+step    800 | loss 3.2089 | lr 4.00e-02 | 431.1k tok/s | 31s
+step    850 | loss 3.1599 | lr 4.00e-02 | 428.9k tok/s | 33s
+step    900 | loss 3.1383 | lr 4.00e-02 | 429.4k tok/s | 35s
+step    950 | loss 3.0967 | lr 4.00e-02 | 430.9k tok/s | 37s
+step   1000 | loss 3.0668 | lr 4.00e-02 | 427.1k tok/s | 38s
+  eval step   1000 | val_loss 3.0669 | val_bpb 1.8161 | acc 34.2% | 38s
+step   1050 | loss 3.0377 | lr 4.00e-02 | 430.5k tok/s | 40s
+step   1100 | loss 3.0471 | lr 4.00e-02 | 429.2k tok/s | 42s
+step   1150 | loss 2.9881 | lr 4.00e-02 | 431.6k tok/s | 44s
+step   1200 | loss 2.9719 | lr 4.00e-02 | 426.8k tok/s | 46s
+step   1250 | loss 2.9660 | lr 4.00e-02 | 428.6k tok/s | 48s
+step   1300 | loss 2.9602 | lr 4.00e-02 | 430.3k tok/s | 50s
+step   1350 | loss 2.9877 | lr 4.00e-02 | 427.7k tok/s | 52s
+step   1400 | loss 3.0045 | lr 4.00e-02 | 429.8k tok/s | 54s
