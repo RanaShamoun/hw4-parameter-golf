@@ -1,0 +1,6 @@
+[run] /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/swiglu_seed42
+[run] device: cuda (precision=bfloat16, compile=yes) | world_size=1
+[data] fineweb10B_sp1024 | tokenizer=sp:data/golf/tokenizers/fineweb_1024_bpe.model vocab=1024 | train 100,000,000 tok | val 62,021,846 tok
+[model] gpt: 7,783,716 params (7,390,500 non-embedding)
+[train] 2500 steps x 16,384 tokens/step (0.41 passes over train) | optimizer=muon schedule=wsd | time budget 5400s
+step     50 | loss 5.5025 | lr 4.00e-02 | 352.3k tok/s | 2s

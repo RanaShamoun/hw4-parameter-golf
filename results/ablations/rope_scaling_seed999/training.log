@@ -33,3 +33,31 @@ step   1250 | loss 2.9660 | lr 4.00e-02 | 428.6k tok/s | 48s
 step   1300 | loss 2.9602 | lr 4.00e-02 | 430.3k tok/s | 50s
 step   1350 | loss 2.9877 | lr 4.00e-02 | 427.7k tok/s | 52s
 step   1400 | loss 3.0045 | lr 4.00e-02 | 429.8k tok/s | 54s
+step   1450 | loss 2.9814 | lr 4.00e-02 | 427.7k tok/s | 56s
+step   1500 | loss 3.0352 | lr 4.00e-02 | 423.0k tok/s | 58s
+  eval step   1500 | val_loss 2.9388 | val_bpb 1.7403 | acc 36.3% | 58s
+step   1550 | loss 2.9582 | lr 4.00e-02 | 425.8k tok/s | 59s
+step   1600 | loss 2.9631 | lr 4.00e-02 | 424.7k tok/s | 61s
+step   1650 | loss 2.9924 | lr 4.00e-02 | 421.3k tok/s | 63s
+step   1700 | loss 2.9214 | lr 4.00e-02 | 426.6k tok/s | 65s
+step   1750 | loss 2.9388 | lr 4.00e-02 | 424.9k tok/s | 67s
+step   1800 | loss 2.8873 | lr 4.00e-02 | 424.9k tok/s | 69s
+step   1850 | loss 2.8640 | lr 4.00e-02 | 428.5k tok/s | 71s
+step   1900 | loss 2.8484 | lr 3.85e-02 | 427.4k tok/s | 73s
+step   1950 | loss 2.9101 | lr 3.53e-02 | 428.5k tok/s | 75s
+step   2000 | loss 2.8626 | lr 3.21e-02 | 429.6k tok/s | 77s
+  eval step   2000 | val_loss 2.8523 | val_bpb 1.6891 | acc 37.7% | 77s
+step   2050 | loss 2.8329 | lr 2.89e-02 | 428.3k tok/s | 79s
+step   2100 | loss 2.8116 | lr 2.57e-02 | 429.9k tok/s | 81s
+step   2150 | loss 2.7948 | lr 2.25e-02 | 424.3k tok/s | 83s
+step   2200 | loss 2.8339 | lr 1.93e-02 | 427.8k tok/s | 84s
+step   2250 | loss 2.8043 | lr 1.61e-02 | 430.9k tok/s | 86s
+step   2300 | loss 2.8672 | lr 1.29e-02 | 429.5k tok/s | 88s
+step   2350 | loss 2.7816 | lr 9.66e-03 | 430.5k tok/s | 90s
+step   2400 | loss 2.8055 | lr 6.46e-03 | 431.8k tok/s | 92s
+step   2450 | loss 2.7716 | lr 3.26e-03 | 431.7k tok/s | 94s
+step   2500 | loss 2.7703 | lr 6.40e-05 | 431.7k tok/s | 96s
+  eval step   2500 | val_loss 2.7121 | val_bpb 1.6060 | acc 40.2% | 96s
+[final] val_loss 2.7283 | val_bpb 1.6366 | ppl 15.31 | acc 40.15% | 2,097,152 tokens, 2.41 bytes/token
+[export] int8+lzma: 6.092 MB model + 24 KB code | round-trip val_bpb 1.6367 (gap +0.0001)
+[done] metrics -> /home/010945389@SJSUAD/Documents/hw4-parameter-golf/results/ablations/rope_scaling_seed999/metrics.json
