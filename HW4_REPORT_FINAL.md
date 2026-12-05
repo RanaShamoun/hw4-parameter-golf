@@ -32,7 +32,6 @@ We address this optimization challenge through a systematic three-phase experime
 
 Our final model achieves 1.5923 ± 0.0021 BPB using a combination of SwiGLU gated feedforward layers and RoPE rotary position embeddings, representing a 2.80% improvement over the baseline (1.6382 ± 0.0023 BPB) while maintaining a compressed artifact of 5.191 MB—within the 6.5 MB budget with 20% safety margin using 6-bit quantization. This combination was selected through rigorous evidence-based methodology: Phase 2 tested four distinct techniques independently (MoE, SwiGLU, RoPE, Norm Bias), and Phase 3 analyzed their interaction effects. While MoE emerged as the single-best performing technique (1.6117 BPB), its compressed artifact size of 15.18 MB exceeds the hard artifact size constraint, forcing a principled choice: SwiGLU+RoPE combination provides the best performance within the strict 6.5 MB budget. This methodological approach—testing all candidates, measuring their constraints, then selecting the best constrained solution—demonstrates rigor and practical optimization thinking. The discovery that strict artifact size limits fundamentally change the optimal technique selection (MoE's superiority is impossible to realize in practice due to compression constraints) has important implications for resource-constrained deployment where both performance AND size matter.
 
-# HW 4: Parameter Golf on a Laptop – Final Report
 ## Part 2: Methods
 
 ---
@@ -284,7 +283,6 @@ final_bpb = bpb_total / num_tokens
 
 This approach properly accounts for sequence boundaries and provides accurate BPB measurement without data leakage.
 
-# HW 4: Parameter Golf on a Laptop – Final Report
 ## Part 3: Results and Analysis
 
 ---
@@ -518,7 +516,6 @@ We selected 6-bit quantization as the optimal compromise:
 
 The quantization cost (0.0031 BPB) is small enough that the final model (1.5923 + 0.0031 = 1.5954 BPB with quantization) still beats the baseline by 1.5%, justifying the size reduction.
 
-# HW 4: Parameter Golf on a Laptop – Final Report
 ## Part 4: Discussion, Unexpected Finding, and Conclusion
 
 ---
